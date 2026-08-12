@@ -5,7 +5,7 @@ Implements **HNSW**, **KD-Tree**, and **Brute Force** search algorithms side-by-
 
 > Originally built as a C++ project, then ported to Python (FastAPI + NumPy) to show the same "how does Pinecone/Weaviate/Chroma actually work under the hood" internals — but in a language ML/AI folks live in day to day.
 
-![VectorDB UI](assets/index.png)
+![VectorDB UI](assets/index.PNG)
 *(Add a screenshot of your running app here — see [Adding a Screenshot](#adding-a-screenshot) below)*
 
 ---

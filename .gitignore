@@ -1,0 +1,95 @@
+# ── Python ────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+.env/
+virtualenv/
+
+# ── Environment / secrets ────────────────────────────────────
+.env
+.env.local
+*.env
+*.pem
+*.key
+
+# ── Testing / coverage ────────────────────────────────────
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+nosetests.xml
+coverage.xml
+*.cover
+
+# ── Type checkers / linters ────────────────────────────────
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.pytype/
+
+# ── Jupyter ────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── OS files ────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ── Editors / IDEs ────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# ── Logs ────────────────────────────────────────────────────
+*.log
+logs/
+nohup.out
+server.log
+
+# ── Project-specific ────────────────────────────────────────
+# Ollama model files are downloaded separately, never committed
+*.gguf
+*.bin
+
+# Local data / DB dumps if you ever persist state to disk
+*.db
+*.sqlite
+*.sqlite3
+data/
+
+# Screenshots you don't want tracked (comment this out if you DO
+# want assets/screenshot.png tracked for the README)
+# assets/*.png
+
+# Editor-generated backup files
+*.bak
+*.orig

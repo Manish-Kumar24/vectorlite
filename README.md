@@ -3,10 +3,8 @@
 A fully working **Vector Database** built from scratch in Python with a web UI.
 Implements **HNSW**, **KD-Tree**, and **Brute Force** search algorithms side-by-side, plus a **RAG pipeline** powered by a local LLM via Ollama.
 
-> Originally built as a C++ project, then ported to Python (FastAPI + NumPy) to show the same "how does Pinecone/Weaviate/Chroma actually work under the hood" internals — but in a language ML/AI folks live in day to day.
-
 ![VectorDB UI](assets/index.PNG)
-*(Add a screenshot of your running app here — see [Adding a Screenshot](#adding-a-screenshot) below)*
+
 
 ---
 
@@ -93,8 +91,6 @@ You need **2 things**:
 1. **Python 3.9+**
 2. **Ollama** (optional — only needed for the Documents / Ask AI / RAG tabs; the Search tab works without it)
 
-No C++ compiler, no build step.
-
 ---
 
 ## Setup
@@ -102,11 +98,10 @@ No C++ compiler, no build step.
 ### Step 1 — Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/vectordb-py.git
-cd vectordb-py
+git clone https://github.com/Manish-Kumar24/vectorlite.git
+cd vectorlite
 ```
 
-*(Replace `YOUR_USERNAME` with your actual GitHub username)*
 
 ### Step 2 — Install dependencies
 
@@ -346,16 +341,6 @@ Restart the server.
 
 ---
 
-## Adding a Screenshot
-
-To make the README look good on GitHub:
-
-1. Take a screenshot of the app running at `http://localhost:8080` (ideally with a search result and the scatter plot populated)
-2. Create an `assets/` folder in the repo and save it as `assets/screenshot.png`
-3. The `![VectorDB UI](assets/screenshot.png)` line near the top of this README will automatically pick it up
-
----
-
 ## License
 
-MIT — use this however you want.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.

@@ -184,10 +184,14 @@ def doc_insert(body: DocInsertBody):
     for i, chunk in enumerate(chunks):
         emb = ollama.embed(chunk)
         if not emb:
-            return JSONResponse({
-                "error": "Ollama unavailable. Install from https://ollama.com then run: "
-                         "ollama pull nomic-embed-text && ollama pull llama3.2"
-            })
+            if INFERENCE_PROVIDER == "huggingface":
+                msg = ("Hugging Face embedding call failed. Check HF_TOKEN is set correctly "
+                       "and HF_EMBED_MODEL is a valid, currently-routed model id. "
+                       "See https://huggingface.co/docs/inference-providers")
+            else:
+                msg = ("Ollama unavailable. Install from https://ollama.com then run: "
+                       "ollama pull nomic-embed-text && ollama pull llama3.2")
+            return JSONResponse({"error": msg})
         chunk_title = f"{body.title} [{i+1}/{len(chunks)}]" if len(chunks) > 1 else body.title
         ids.append(doc_db.insert(chunk_title, chunk, emb))
 

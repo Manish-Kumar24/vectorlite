@@ -42,7 +42,7 @@ class HFInferenceClient:
     def embed(self, text: str) -> List[float]:
         if not self.token:
             return []
-        url = f"https://api-inference.huggingface.co/pipeline/feature-extraction/{self.embed_model}"
+        url = f"https://router.huggingface.co/hf-inference/models/{self.embed_model}/pipeline/feature-extraction"
         try:
             r = requests.post(
                 url,

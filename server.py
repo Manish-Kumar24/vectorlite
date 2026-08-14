@@ -8,6 +8,7 @@ Then open http://localhost:8080
 """
 from __future__ import annotations
 
+import os
 import pathlib
 from typing import List, Optional
 
@@ -36,7 +37,25 @@ app.add_middleware(
 
 db = VectorDB(DIMS)
 doc_db = DocumentDB()
-ollama = OllamaClient()
+
+# Swap embedding/generation backend via env var:
+#   INFERENCE_PROVIDER=ollama       (default) -> local Ollama on OLLAMA_HOST:OLLAMA_PORT
+#   INFERENCE_PROVIDER=huggingface  -> hosted Hugging Face Inference Providers
+# Both clients share the same interface: is_available() / embed() / generate()
+INFERENCE_PROVIDER = os.environ.get("INFERENCE_PROVIDER", "ollama").lower()
+
+if INFERENCE_PROVIDER == "huggingface":
+    from vectordb.hf_client import HFInferenceClient
+    ollama = HFInferenceClient(
+        token=os.environ.get("HF_TOKEN", ""),
+        embed_model=os.environ.get("HF_EMBED_MODEL", "sentence-transformers/all-MiniLM-L6-v2"),
+        gen_model=os.environ.get("HF_GEN_MODEL", "meta-llama/Llama-3.2-3B-Instruct"),
+    )
+else:
+    ollama = OllamaClient(
+        host=os.environ.get("OLLAMA_HOST", "127.0.0.1"),
+        port=int(os.environ.get("OLLAMA_PORT", 11434)),
+    )
 
 load_demo(db)
 
@@ -283,15 +302,16 @@ def index():
 
 
 def main():
+    port = int(os.environ.get("PORT", 8080))
     ollama_up = ollama.is_available()
     print("=== VectorDB Engine (Python) ===")
-    print("http://localhost:8080")
+    print(f"http://localhost:{port}")
     print(f"{db.size()} demo vectors | {DIMS} dims | HNSW+KD-Tree+BruteForce")
     print(f"Ollama: {'ONLINE' if ollama_up else 'OFFLINE (install from ollama.com)'}")
     if ollama_up:
         print(f"  embed model: {ollama.embed_model}  gen model: {ollama.gen_model}")
 
-    uvicorn.run(app, host="0.0.0.0", port=8080, log_level="info")
+    uvicorn.run(app, host="0.0.0.0", port=port, log_level="info")
 
 
 if __name__ == "__main__":

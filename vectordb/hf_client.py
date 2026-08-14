@@ -27,7 +27,7 @@ class HFInferenceClient:
         self,
         token: str = "",
         embed_model: str = "sentence-transformers/all-MiniLM-L6-v2",
-        gen_model: str = "meta-llama/Llama-3.2-3B-Instruct",
+        gen_model: str = "openai/gpt-oss-120b:fastest",
     ):
         self.token = token
         self.embed_model = embed_model

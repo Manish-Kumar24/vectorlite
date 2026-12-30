@@ -7,7 +7,7 @@ from .distances import DistFn
 
 
 class BruteForce:
-    """O(N*d) exact search — baseline, direct port of BruteForce in main.cpp."""
+    """O(N*d) exact search — the baseline."""
 
     def __init__(self):
         self.items: List[VectorItem] = []

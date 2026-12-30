@@ -1,8 +1,7 @@
 """
-Distance metrics — direct port of the C++ euclidean / cosine / manhattan
-functions in main.cpp.
+Distance metrics: euclidean, cosine and manhattan.
 
-Note: like the original C++, `cosine()` returns a *distance*
+Note: `cosine()` returns a *distance*
 (1 - cosine_similarity), not a similarity score. Smaller = closer.
 """
 from __future__ import annotations

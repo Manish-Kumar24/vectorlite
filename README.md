@@ -19,7 +19,7 @@ Implements **HNSW**, **KD-Tree**, and **Brute Force** search algorithms side-by-
 | **Real Document Embedding** | Paste any text → Ollama embeds it with `nomic-embed-text` (768D) |
 | **RAG Pipeline** | Ask questions about your documents → HNSW retrieves context → local LLM answers |
 | **Full REST API** | CRUD endpoints: insert, delete, search, benchmark, hnsw-info |
-| **No compiler needed** | Pure Python + NumPy — `pip install` and run |
+| **Pure Python** | Python + NumPy — `pip install` and run |
 
 ---
 
@@ -304,24 +304,6 @@ Binary space partitioning. Each node splits space along one dimension (cycling t
 ### Why HNSW Wins at High Dimensions
 
 KD-Tree pruning relies on axis-aligned distance bounds. In high dimensions, almost all the space is near the boundary of the hypersphere — no subtrees get pruned. HNSW's graph-based approach doesn't have this problem.
-
----
-
-## Notes on the Python Port
-
-This is a faithful, class-for-class port of the original C++ implementation:
-
-| Original (C++) | Python |
-|---|---|
-| `httplib.h` HTTP server | FastAPI + uvicorn |
-| Hand-rolled JSON string building | Pydantic models / dict → JSON |
-| `std::vector<float>` + manual loops | NumPy arrays |
-| `std::priority_queue` | Python's `heapq` |
-| `std::unordered_map` | Python `dict` |
-| `std::mutex` | `threading.Lock` |
-| g++ compile step | none — just run it |
-
-The algorithms themselves — HNSW's layer assignment, beam search, and neighbor pruning; KD-Tree's axis-cycling splits and hyperslab pruning; brute force — are unchanged in logic. One minor difference: the C++ version seeds `std::mt19937` with `42` for HNSW's random level assignment, while this port seeds Python's `random.Random(42)`. Both are deterministic per run, but the two RNG streams differ, so graph *shape* (which nodes land on which layers) won't be bit-identical between the two implementations — the algorithm's behavior and complexity guarantees are the same.
 
 ---
 

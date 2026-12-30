@@ -39,7 +39,7 @@ class BenchOut:
 
 
 class VectorDB:
-    """Unified interface over BruteForce / KDTree / HNSW — port of VectorDB in main.cpp."""
+    """Unified interface over BruteForce / KDTree / HNSW."""
 
     def __init__(self, dims: int):
         self.dims = dims

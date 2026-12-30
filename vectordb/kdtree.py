@@ -18,11 +18,11 @@ class _KDNode:
 
 class KDTree:
     """
-    Binary space partitioning KD-Tree — direct port of KDTree in main.cpp.
+    Binary space partitioning KD-Tree.
     Splits cycle through dimensions as depth % dims. Pruning uses the
-    "ball within hyperslab" check, same as the original.
+    "ball within hyperslab" check.
 
-    Note (same caveat as the C++ version): degrades toward brute-force
+    Note: degrades toward brute-force
     behaviour in high dimensions (curse of dimensionality). Fine for the
     16D demo vectors, not meant for the 768D document embeddings.
     """
@@ -46,8 +46,7 @@ class KDTree:
 
     def _knn(self, node: Optional[_KDNode], q: np.ndarray, k: int, depth: int,
              dist: DistFn, heap: List[Tuple[float, int]]) -> None:
-        # heap is a max-heap (via negated distances) of size <= k, like the
-        # C++ std::priority_queue<pair<float,int>> used in main.cpp
+        # heap is a max-heap (via negated distances) of size <= k
         if node is None:
             return
         dn = dist(q, node.item.emb)

@@ -18,8 +18,9 @@ class _Node:
 
 class HNSW:
     """
-    Hierarchical Navigable Small World graph — direct port of the HNSW
-    class in main.cpp. Same construction/search logic:
+    Hierarchical Navigable Small World graph.
+
+    Construction and search:
 
     - randLevel() draws an exponential-ish max layer per node
     - insert() descends greedily from the top layer to find an entry

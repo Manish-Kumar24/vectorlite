@@ -3,7 +3,7 @@ from typing import List
 
 
 def chunk_text(text: str, chunk_words: int = 250, overlap_words: int = 30) -> List[str]:
-    """Split text into overlapping word chunks — direct port of chunkText() in main.cpp."""
+    """Split text into overlapping word chunks."""
     words = text.split()
     if not words:
         return []

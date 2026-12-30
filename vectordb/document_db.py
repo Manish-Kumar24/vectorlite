@@ -20,8 +20,7 @@ class DocItem:
 
 
 class DocumentDB:
-    """HNSW (+ brute-force fallback for tiny sets) over real Ollama embeddings.
-    Direct port of DocumentDB in main.cpp."""
+    """HNSW (+ brute-force fallback for tiny sets) over real Ollama embeddings."""
 
     def __init__(self):
         self.store: Dict[int, DocItem] = {}

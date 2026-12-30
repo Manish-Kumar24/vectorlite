@@ -1,5 +1,5 @@
 """
-VectorDB Engine — Python port (FastAPI + NumPy) of the original C++ project.
+VectorDB Engine — vector search and RAG with FastAPI and NumPy.
 
 Run with:
     python server.py

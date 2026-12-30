@@ -4,7 +4,7 @@ import requests
 
 
 class OllamaClient:
-    """Thin wrapper around the local Ollama REST API — port of OllamaClient in main.cpp.
+    """Thin wrapper around the local Ollama REST API.
 
     Install: https://ollama.com
     Models:  ollama pull nomic-embed-text
@@ -38,7 +38,7 @@ class OllamaClient:
             return []
 
     def generate(self, prompt: str) -> str:
-        """Returns an error string if Ollama is unavailable, same as the C++ version."""
+        """Returns an error string if Ollama is unavailable."""
         try:
             r = requests.post(
                 f"{self.base_url}/api/generate",

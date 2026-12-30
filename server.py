@@ -52,7 +52,7 @@ if INFERENCE_PROVIDER == "gemini":
     ollama = GeminiClient(
         api_key=os.environ.get("GEMINI_API_KEY", ""),
         embed_model=os.environ.get("GEMINI_EMBED_MODEL", "gemini-embedding-001"),
-        gen_model=os.environ.get("GEMINI_GEN_MODEL", "gemini-3.8-flash"),
+        gen_model=os.environ.get("GEMINI_GEN_MODEL", "gemini-3.5-flash-lite"),
     )
 elif INFERENCE_PROVIDER == "huggingface":
     from vectordb.hf_client import HFInferenceClient

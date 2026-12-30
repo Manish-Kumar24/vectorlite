@@ -19,7 +19,7 @@ class GeminiClient:
         self,
         api_key: str = "",
         embed_model: str = "gemini-embedding-001",
-        gen_model: str = "gemini-3.8-flash",
+        gen_model: str = "gemini-3.5-flash-lite",
     ):
         self.api_key = api_key
         self.embed_model = embed_model

@@ -146,6 +146,19 @@ The **Documents** and **Ask AI** tabs need Ollama running locally with two model
 
 > **Minimum specs for Ollama:** 8GB RAM recommended. The models use ~3GB total.
 
+### Hosted alternative — Google Gemini API
+
+Use this where Ollama can't run, such as a Render deployment. Create a key at
+https://aistudio.google.com/apikey and set these environment variables:
+
+```
+INFERENCE_PROVIDER=gemini
+GEMINI_API_KEY=your-key
+```
+
+Optional: `GEMINI_GEN_MODEL` and `GEMINI_EMBED_MODEL` override the default models.
+On the free tier, Google may use submitted content to improve its products.
+
 ### Step 4 — Run the server
 
 ```bash

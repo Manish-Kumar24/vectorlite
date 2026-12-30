@@ -41,10 +41,20 @@ doc_db = DocumentDB()
 # Swap embedding/generation backend via env var:
 #   INFERENCE_PROVIDER=ollama       (default) -> local Ollama on OLLAMA_HOST:OLLAMA_PORT
 #   INFERENCE_PROVIDER=huggingface  -> hosted Hugging Face Inference Providers
+#   INFERENCE_PROVIDER=gemini       -> hosted Google Gemini API
 # Both clients share the same interface: is_available() / embed() / generate()
 INFERENCE_PROVIDER = os.environ.get("INFERENCE_PROVIDER", "ollama").lower()
 
-if INFERENCE_PROVIDER == "huggingface":
+PROVIDER_NAME = {"gemini": "Gemini", "huggingface": "Hugging Face"}.get(INFERENCE_PROVIDER, "Ollama")
+
+if INFERENCE_PROVIDER == "gemini":
+    from vectordb.gemini_client import GeminiClient
+    ollama = GeminiClient(
+        api_key=os.environ.get("GEMINI_API_KEY", ""),
+        embed_model=os.environ.get("GEMINI_EMBED_MODEL", "gemini-embedding-001"),
+        gen_model=os.environ.get("GEMINI_GEN_MODEL", "gemini-3.8-flash"),
+    )
+elif INFERENCE_PROVIDER == "huggingface":
     from vectordb.hf_client import HFInferenceClient
     ollama = HFInferenceClient(
         token=os.environ.get("HF_TOKEN", ""),
@@ -83,6 +93,17 @@ class DocSearchBody(BaseModel):
 class DocAskBody(BaseModel):
     question: str
     k: int = 3
+
+
+def embed_error() -> str:
+    if INFERENCE_PROVIDER == "gemini":
+        return f"Gemini embedding call failed ({ollama.last_error or 'empty response'})"
+    if INFERENCE_PROVIDER == "huggingface":
+        return ("Hugging Face embedding call failed. Check HF_TOKEN is set correctly "
+                "and HF_EMBED_MODEL is a valid, currently-routed model id. "
+                "See https://huggingface.co/docs/inference-providers")
+    return ("Ollama unavailable. Install from https://ollama.com then run: "
+            "ollama pull nomic-embed-text && ollama pull llama3.2")
 
 
 def parse_vec(s: str) -> List[float]:
@@ -184,14 +205,7 @@ def doc_insert(body: DocInsertBody):
     for i, chunk in enumerate(chunks):
         emb = ollama.embed(chunk)
         if not emb:
-            if INFERENCE_PROVIDER == "huggingface":
-                msg = ("Hugging Face embedding call failed. Check HF_TOKEN is set correctly "
-                       "and HF_EMBED_MODEL is a valid, currently-routed model id. "
-                       "See https://huggingface.co/docs/inference-providers")
-            else:
-                msg = ("Ollama unavailable. Install from https://ollama.com then run: "
-                       "ollama pull nomic-embed-text && ollama pull llama3.2")
-            return JSONResponse({"error": msg})
+            return JSONResponse({"error": embed_error()})
         chunk_title = f"{body.title} [{i+1}/{len(chunks)}]" if len(chunks) > 1 else body.title
         ids.append(doc_db.insert(chunk_title, chunk, emb))
 
@@ -225,7 +239,7 @@ def doc_search(body: DocSearchBody):
         return JSONResponse({"error": "need question"})
     q_emb = ollama.embed(body.question)
     if not q_emb:
-        return JSONResponse({"error": "Ollama unavailable"})
+        return JSONResponse({"error": embed_error()})
     hits = doc_db.search(q_emb, body.k)
     return {
         "contexts": [
@@ -242,7 +256,7 @@ def doc_ask(body: DocAskBody):
 
     q_emb = ollama.embed(body.question)
     if not q_emb:
-        return JSONResponse({"error": "Ollama unavailable"})
+        return JSONResponse({"error": embed_error()})
 
     hits = doc_db.search(q_emb, body.k)
 
@@ -277,6 +291,7 @@ def status():
     up = ollama.is_available()
     return {
         "ollamaAvailable": up,
+        "provider": PROVIDER_NAME,
         "embedModel": ollama.embed_model,
         "genModel": ollama.gen_model,
         "docCount": doc_db.size(),
@@ -311,7 +326,7 @@ def main():
     print("=== VectorDB Engine (Python) ===")
     print(f"http://localhost:{port}")
     print(f"{db.size()} demo vectors | {DIMS} dims | HNSW+KD-Tree+BruteForce")
-    print(f"Ollama: {'ONLINE' if ollama_up else 'OFFLINE (install from ollama.com)'}")
+    print(f"{PROVIDER_NAME}: {'ONLINE' if ollama_up else 'OFFLINE'}")
     if ollama_up:
         print(f"  embed model: {ollama.embed_model}  gen model: {ollama.gen_model}")
 
